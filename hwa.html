@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>花蓮・山海之宴｜Seabourn Encore 專屬岸上特刊（第九組）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 隱藏檔案上傳器（供簡報者一鍵更換照片或影片） -->
+  <input type="file" id="hidden-media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
+
+  <!-- 頂部雜誌刊頭導覽列（完全對齊 style.css 的 .magazine-header / .mag-nav / .header-btn） -->
+  <header class="magazine-header">
+    <div class="mag-logo" onclick="goToPage(0)">SEABOURN · GROUP 9</div>
+    <nav class="mag-nav" id="mag-nav">
+      <button class="active" onclick="goToPage(0)" data-i18n="nav_0">COVER 封面</button>
+      <button onclick="goToPage(1)" data-i18n="nav_1">01 航程與花蓮魅力</button>
+      <button onclick="goToPage(2)" data-i18n="nav_2">02 實景路線與聲景</button>
+      <button onclick="goToPage(3)" data-i18n="nav_3">03 國際視角：文化・安心・茶席</button>
+      <button onclick="goToPage(4)" data-i18n="nav_4">04 禮遇定價與 VIP 預訂</button>
+      <button onclick="goToPage(5)" data-i18n="nav_5" style="color: var(--bronze); font-family: 'JetBrains Mono', monospace;">🔒 [簡報後台] 營運與名單</button>
+    </nav>
+    <div class="header-right">
+      <span class="page-indicator mono" id="page-indicator">COVER / 05</span>
+      <button class="header-btn" id="edit-media-btn" onclick="toggleMediaEditMode()" data-i18n="btn_media">⚙ 換圖/影片</button>
+      <button class="header-btn primary" id="lang-btn" onclick="toggleLanguage()">EN / 繁中</button>
+    </div>
+  </header>
+
+  <main class="spread-container">
+
+    <!-- ==================== PAGE 0：特刊封面（對齊 .cover-layout / .cover-headline / .cover-image-frame） ==================== -->
+    <section class="mag-page active" id="page-0">
+      <div class="cover-layout">
+        <div>
+          <span class="cover-kicker mono">SPECIAL EDITION · PORT OF HUALIEN (HUNX02)</span>
+          <h1 class="cover-headline" data-i18n="cover_title">花蓮・山海之宴<br><span style="font-size: 2.1rem; font-style: italic; font-weight: 600;">Feast of Mountains & Sea</span></h1>
+          <p class="cover-deck" data-i18n="cover_deck">專為璽寶安可號（Seabourn Encore）六星級超奢華郵輪貴賓打造。限額 12～16 人精緻小團，結合太平洋海洋探索、阿美族部落私廚料理與百年松林茶席，帶您走進只為少數人敞開的花蓮真實生活。</p>
+
+          <!-- 封面醒目編輯企劃團隊欄（第九組） -->
+          <div style="border: 1.5px solid var(--navy); background: var(--paper-alt); padding: 0.95rem 1.1rem; margin-bottom: 1.4rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 0.45rem; margin-bottom: 0.55rem;">
+              <span class="mono" style="font-size: 0.78rem; font-weight: 700; color: var(--bronze); letter-spacing: 0.08em;">CURATED BY · 企劃製作團隊</span>
+              <strong style="font-size: 1rem; color: var(--navy); letter-spacing: 0.06em;">第九組（Group 9）</strong>
+            </div>
+            <div class="mono" style="font-size: 0.85rem; color: var(--ink); display: flex; flex-wrap: wrap; gap: 0.85rem 1.4rem; font-weight: 600;">
+              <span>01576035 彭鬆彬</span>
+              <span>01376022 陳宣羽</span>
+              <span>01376024 歐瑃糴</span>
+            </div>
+          </div>
+
+          <div class="cover-meta-list">
+            <div>
+              <span class="micro-label mono" data-i18n="cov_m1_l">靠泊日期與時間</span>
+              <strong class="mono" style="font-size: 0.88rem;">2027 / 12 / 03 · 08:00–18:00</strong>
+            </div>
+            <div>
+              <span class="micro-label mono" data-i18n="cov_m2_l">岸上行程時間</span>
+              <strong class="mono" style="font-size: 0.88rem;">09:00 – 16:30（7.5 小時）</strong>
+            </div>
+            <div>
+              <span class="micro-label mono" data-i18n="cov_m3_l">專屬小團規格</span>
+              <strong style="font-size: 0.88rem;" data-i18n="cov_m3_v">12–16 人 · 全程零購物</strong>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center;">
+            <button class="editorial-cta" onclick="goToPage(1)" data-i18n="cov_cta1">翻開特刊第一頁 · 探索航程 ➔</button>
+            <button class="outline-btn" onclick="goToPage(4)" data-i18n="cov_cta2">前往預約 VIP 席位</button>
+          </div>
+        </div>
+
+        <div class="cover-image-frame">
+          <div class="media-slot" style="height: 430px;" id="slot-cover">
+            <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-cover')">＋ 更換封面主視覺 / 影片</button>
+            <img class="cinematic-motion" src="images/cover-coast.png" onerror="this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85'" alt="花蓮太平洋海岸與山脈">
+            <video autoplay muted loop playsinline></video>
+          </div>
+          <div class="audio-strip" id="ocean-audio-strip" onclick="toggleOceanAudio()">
+            <span class="mono" style="font-size: 0.78rem;">
+              <span class="wave-bars"><span></span><span></span><span></span><span></span></span>
+              <span data-i18n="audio_ocean_label">七星潭太平洋海浪拍打礫石聲景（點擊聆聽）</span>
+            </span>
+            <span class="mono" style="font-size: 0.75rem; color: var(--bronze);" id="ocean-play-btn">▶ 聆聽海浪</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 1：航程規格、花蓮港三大優勢與小團比較 ==================== -->
+    <section class="mag-page" id="page-1">
+      <div class="spread-header">
+        <div class="issue-num serif">01</div>
+        <div>
+          <span class="micro-label mono">VOYAGE DOSSIER & DESTINATION ALLURE</span>
+          <h2 class="spread-title" data-i18n="p1_title">靠泊營運規格、花蓮港魅力與尊榮小團體驗</h2>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 1rem;" data-i18n="p1_why_title">為什麼選擇花蓮港｜三大不可取代的風土魅力</h3>
+      <div class="grid-3" style="margin-bottom: 2.2rem;">
+        <div class="editorial-block">
+          <span class="micro-label mono" style="color: var(--bronze);">ADVANTAGE 01</span>
+          <h4 style="margin: 0.35rem 0 0.6rem 0;" data-i18n="adv1_t">自然景觀獨特，目的地辨識度高</h4>
+          <p style="font-size: 0.92rem;" data-i18n="adv1_d">花蓮背山面海，擁有太平洋海岸與中央山脈景觀。</p>
+        </div>
+        <div class="editorial-block">
+          <span class="micro-label mono" style="color: var(--bronze);">ADVANTAGE 02</span>
+          <h4 style="margin: 0.35rem 0 0.6rem 0;" data-i18n="adv2_t">原住民文化資源豐富</h4>
+          <p style="font-size: 0.92rem;" data-i18n="adv2_d">花蓮擁有豐富的阿美族等原住民族文化，能結合文化交流、傳統飲食與生活體驗，打造專屬的深度行程。</p>
+        </div>
+        <div class="editorial-block">
+          <span class="micro-label mono" style="color: var(--bronze);">ADVANTAGE 03</span>
+          <h4 style="margin: 0.35rem 0 0.6rem 0;" data-i18n="adv3_t">在地風土完整，適合發展精緻慢旅</h4>
+          <p style="font-size: 0.92rem;" data-i18n="adv3_d">花蓮兼具山產、海鮮、野菜與特色茶飲，能串聯私廚料理、文化體驗及茶席，讓旅客從觀光景點走向在地生活，創造更具專屬感的岸上體驗。</p>
+        </div>
+      </div>
+
+      <div class="salon-box">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">INTIMATE SALON VS. MASS SHORE EXCURSION</span>
+            <h3 data-i18n="cmp_box_title">為什麼 12–16 人私人沙龍遠勝一般郵輪大型團體？</h3>
+          </div>
+        </div>
+        <table class="mag-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;" data-i18n="cmp_th1">體驗維度</th>
+              <th style="width: 38%;" data-i18n="cmp_th2">一般船方大型團體</th>
+              <th style="width: 38%; color: var(--bronze);" data-i18n="cmp_th3">本行程 VIP 禮遇（全員統一尊榮規格）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="cmp_r1_1">團體人數與座艙</td><td data-i18n="cmp_r1_2">35–45 人大型遊覽車，上下車耗時</td><td data-i18n="cmp_r1_3"><strong>嚴格限制 12–16 人小團・豪華舒適中巴</strong></td></tr>
+            <tr><td data-i18n="cmp_r2_1">餐飲與品茗體驗</td><td data-i18n="cmp_r2_2">大型團體合菜或吵雜自助餐</td><td data-i18n="cmp_r2_3"><strong>達路鞍部落私廚包場宴席 ＋ 松園專屬茶席</strong></td></tr>
+            <tr><td data-i18n="cmp_r3_1">購物與時間節奏</td><td data-i18n="cmp_r3_2">常含大理石或特產購物站</td><td data-i18n="cmp_r3_3"><strong>全程零購物站・保留 90 分鐘充裕返港緩衝</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="micro-label mono" data-i18n="p1_k1_l">靠泊日期</div>
+          <div class="kpi-val mono">2027 / 12 / 03</div>
+          <div style="font-size: 0.85rem; color: var(--muted);" data-i18n="p1_k1_d">選定 12 月初（18～22°C）涼爽季節</div>
+        </div>
+        <div class="kpi-box">
+          <div class="micro-label mono" data-i18n="p1_k2_l">靠泊時間</div>
+          <div class="kpi-val mono" data-i18n="p1_k2_v">08:00 抵達 - 18:00 離港</div>
+          <div style="font-size: 0.85rem; color: var(--muted);" data-i18n="p1_k2_d">共 10 小時（靠泊花蓮港東碼頭 HUNX02）</div>
+        </div>
+        <div class="kpi-box">
+          <div class="micro-label mono" data-i18n="p1_k3_l">岸上行程時間</div>
+          <div class="kpi-val mono" data-i18n="p1_k3_v">09:00 - 16:30（共 7.5 小時）</div>
+          <div style="font-size: 0.85rem; color: var(--muted);" data-i18n="p1_k3_d">保留 1.5 小時通關緩衝</div>
+        </div>
+      </div>
+
+      <table class="mag-table">
+        <tbody>
+          <tr><th style="width: 24%;" data-i18n="p1_t1_h">郵輪名稱 / 船公司</th><td data-i18n="p1_t1_d"><strong>璽寶安可號 Seabourn Encore</strong> 六星級超奢華郵輪</td></tr>
+          <tr><th data-i18n="p1_t2_h">載客量 / 噸位 / 船籍</th><td data-i18n="p1_t2_d">600 人 / 40,350 噸 / 巴拿馬籍</td></tr>
+          <tr><th data-i18n="p1_t3_h">預計成團人數與車輛規格</th><td data-i18n="p1_t3_d">12～16 人精緻奢華小團（全員同享 VIP 禮遇・配備 1 名資深英語文化導覽員 ＋ 1 名隨車禮賓助理 ＋ 豪華中型巴士）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ==================== PAGE 2：實景路線地圖、11 段時間軸與五大景點圖文 ==================== -->
+    <section class="mag-page" id="page-2">
+      <div class="spread-header">
+        <div class="issue-num serif">02</div>
+        <div>
+          <span class="micro-label mono">CHOREOGRAPHED ROUTE & FIVE CURATED LANDMARKS</span>
+          <h2 class="spread-title" data-i18n="p2_title">實景回船距離沙盤與五大景點深度巡禮</h2>
+        </div>
+      </div>
+
+      <div class="salon-box">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">BACK-TO-SHIP ASSURANCE RADAR</span>
+            <h3 data-i18n="map_title">點擊任一站點，即時檢視「距離璽寶安可號僅需幾分鐘車程」</h3>
+          </div>
+          <button class="outline-btn" id="auto-drive-btn" onclick="toggleAutoDrive()" data-i18n="btn_autodrive">▶ 自動巡航模擬</button>
+        </div>
+
+        <div class="grid-2" style="grid-template-columns: 1fr 1.35fr; gap: 1.5rem;">
+          <div class="timeline-list" id="mag-timeline"></div>
+          <div>
+            <div id="esri-hualien-map"></div>
+            <div style="display: flex; justify-content: space-between; margin-top: 0.7rem; font-size: 0.85rem;">
+              <span><span data-i18n="map_pos_l">目前位置：</span><strong id="map-now-stop">09:00 花蓮港專屬迎賓</strong></span>
+              <span><span data-i18n="map_back_l">返港車程：</span><strong class="mono" style="color: var(--bronze);" id="map-drive-back">0 分鐘（已在碼頭）</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 1.2rem;" data-i18n="p2_stops_title">五大景點文化背景、職人手記與停留亮點</h3>
+      <div style="display: flex; flex-direction: column; gap: 1.8rem;">
+
+        <div class="grid-2" style="border-top: 1px solid var(--line); padding-top: 1.4rem;">
+          <div>
+            <div class="media-slot" style="height: 235px;" id="slot-s1">
+              <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-s1')">＋ 上傳七星潭照片/影片</button>
+              <img class="cinematic-motion" src="images/qixingtan.png" onerror="this.src='https://images.unsplash.com/photo-1505144808419-1957a94ca61e?auto=format&fit=crop&w=800&q=80'" alt="七星潭海岸">
+              <video autoplay muted loop playsinline></video>
+            </div>
+            <div class="audio-strip" style="margin-top: 0.45rem;" onclick="toggleOceanAudio()">
+              <span class="mono" style="font-size: 0.74rem;" data-i18n="s1_sound_txt">🌊 感受海浪拍打礫石的自然聲景</span>
+              <span class="mono" style="font-size: 0.72rem; color: var(--bronze);" data-i18n="s1_sound_btn">▶ 播放／暫停海浪聲</span>
+            </div>
+          </div>
+          <div>
+            <span class="micro-label mono">STOP 01 · 09:20</span>
+            <h4 style="font-size: 1.25rem; margin: 0.2rem 0 0.6rem 0;" data-i18n="s1_t">1. 七星潭｜太平洋海岸探索</h4>
+            <p style="font-size: 0.92rem;" data-i18n="s1_bg"><strong>文化背景：</strong>七星潭是花蓮著名的海岸景觀，以新月形海灣與獨特的礫石海岸聞名。海岸周邊也與花蓮漁業及居民的海洋生活息息相關。</p>
+            <p style="font-size: 0.92rem; margin-top: 0.5rem;" data-i18n="s1_hl"><strong>停留亮點：</strong>欣賞遼闊的太平洋海景與海岸山色 ／ 感受海浪拍打礫石的自然聲景 ／ 搭配海洋生態、永續漁業及在地漁產介紹。</p>
+            <div style="margin-top: 0.8rem; padding: 0.7rem 0.9rem; background: var(--paper-alt); border-left: 2px solid var(--navy); font-size: 0.85rem;" data-i18n="s1_rain">
+              <strong>太平洋細雨優雅備案：</strong>若遇冬季海風細雨，行程將無縫升級為「洄遊吧黑潮生態室內沙龍」，在觀海玻璃屋內一邊聽雨看海、一邊體驗傳統鰹魚煙燻工藝與黑潮海味品鑑。
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="border-top: 1px solid var(--line); padding-top: 1.4rem;">
+          <div class="media-slot" style="height: 235px;" id="slot-s2">
+            <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-s2')">＋ 上傳阿美族文化館照片</button>
+            <img class="cinematic-motion" src="images/amis.png" onerror="this.src='https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80'" alt="吉安鄉阿美族文化館">
+            <video autoplay muted loop playsinline></video>
+          </div>
+          <div>
+            <span class="micro-label mono">STOP 02 · 10:45</span>
+            <h4 style="font-size: 1.25rem; margin: 0.2rem 0 0.6rem 0;" data-i18n="s2_t">2. 吉安鄉阿美族文化館｜走進阿美族文化</h4>
+            <p style="font-size: 0.92rem;" data-i18n="s2_bg"><strong>文化背景：</strong>文化館位於娜荳蘭部落傳統領域，過去是部落舉辦豐年祭、成年禮及聚會的重要場所。館舍以傳統聚會所為設計概念，呈現阿美族的文化特色與歷史記憶。</p>
+            <p style="font-size: 0.92rem; margin-top: 0.5rem;" data-i18n="s2_hl"><strong>停留亮點：</strong>認識阿美族歷史、傳統生活與文化故事 ／ 欣賞傳統工藝、歷史照片及文化展示 ／ 透過在地導覽，深入了解部落文化。</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="border-top: 1px solid var(--line); padding-top: 1.4rem;">
+          <div class="media-slot" style="height: 235px;" id="slot-s3">
+            <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-s3')">＋ 上傳部落私廚料理照片</button>
+            <img class="cinematic-motion" src="images/daluan.png" onerror="this.src='https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'" alt="達路鞍部落山海風土午宴">
+            <video autoplay muted loop playsinline></video>
+          </div>
+          <div>
+            <span class="micro-label mono">STOP 03 · 12:00</span>
+            <h4 style="font-size: 1.25rem; margin: 0.2rem 0 0.6rem 0;" data-i18n="s3_t">3. 達路鞍原住民風味餐廳｜部落山海風土午宴</h4>
+            <p style="font-size: 0.92rem;" data-i18n="s3_bg"><strong>文化背景：</strong>阿美族飲食文化與自然環境密切相關，善用山林野菜、根莖作物、海鮮及當季食材，展現人與土地、海洋之間的生活連結。</p>
+            <p style="font-size: 0.92rem; margin-top: 0.5rem;" data-i18n="s3_hl"><strong>停留亮點：</strong>品嚐融合在地食材的原住民特色料理 ／ 認識野菜、小米、馬告等特色食材 ／ 以精緻桌席呈現花蓮山海風土風味。</p>
+            <blockquote style="border-left: 2px solid var(--bronze); padding-left: 0.85rem; margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; color: var(--navy);" data-i18n="s3_host">
+              「在阿美族的餐桌上，沒有固定的菜單，只有清晨山林與太平洋剛賜予我們的禮物。歡迎遠道而來的朋友入座。」—— 達路鞍部落主廚迎賓手記
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="grid-2" style="border-top: 1px solid var(--line); padding-top: 1.4rem;">
+          <div class="media-slot" style="height: 235px;" id="slot-s4">
+            <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-s4')">＋ 上傳松園別館照片</button>
+            <img class="cinematic-motion" src="images/pine-garden.png" onerror="this.src='https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=800&q=80'" alt="松園別館與台灣茶席">
+            <video autoplay muted loop playsinline></video>
+          </div>
+          <div>
+            <span class="micro-label mono">STOP 04 · 13:40</span>
+            <h4 style="font-size: 1.25rem; margin: 0.2rem 0 0.6rem 0;" data-i18n="s4_t">4. 松園別館｜歷史建築與太平洋景觀茶席</h4>
+            <p style="font-size: 0.92rem;" data-i18n="s4_bg"><strong>文化背景：</strong>松園別館興建於 1942 至 1943 年間，前身為日治時期花蓮港陸軍兵事部辦公處。園區保留日治時期歷史建築與老松林，現已轉型為結合藝術、文化及觀光的空間。</p>
+            <p style="font-size: 0.92rem; margin-top: 0.5rem;" data-i18n="s4_hl"><strong>停留亮點：</strong>漫步松林，欣賞日式歷史建築 ／ 從觀景平台眺望花蓮港與太平洋 ／ 安排台灣茶品品茗，體驗悠閒茶席文化。</p>
+            <blockquote style="border-left: 2px solid var(--bronze); padding-left: 0.85rem; margin-top: 0.75rem; font-size: 0.85rem; font-style: italic; color: var(--navy);" data-i18n="s4_host">
+              「花蓮瑞穗的蜜香紅茶，是大自然與小綠葉蟬共同譜寫的奇蹟。請在百年老松下，一邊望著港口的郵輪，一邊細品這盞琥珀茶湯。」—— 松園茶席主理人手記
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="grid-2" style="border-top: 1px solid var(--line); padding-top: 1.4rem;">
+          <div class="media-slot" style="height: 235px;" id="slot-s5">
+            <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-s5')">＋ 上傳文創園區照片</button>
+            <img class="cinematic-motion" src="images/creative-park.png" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'" alt="花蓮文化創意產業園區">
+            <video autoplay muted loop playsinline></video>
+          </div>
+          <div>
+            <span class="micro-label mono">STOP 05 · 15:05</span>
+            <h4 style="font-size: 1.25rem; margin: 0.2rem 0 0.6rem 0;" data-i18n="s5_t">5. 花蓮文化創意產業園區｜百年酒廠工藝漫遊</h4>
+            <p style="font-size: 0.92rem;" data-i18n="s5_bg"><strong>文化背景：</strong>園區前身為花蓮酒廠，其歷史可追溯至 1913 年，曾是花蓮重要的製酒產業據點。隨著酒廠遷移，舊廠房轉型為文化創意園區，保留了地方產業發展的歷史痕跡。</p>
+            <p style="font-size: 0.92rem; margin-top: 0.5rem;" data-i18n="s5_hl"><strong>停留亮點：</strong>欣賞早期酒廠建築與紅磚廠房 ／ 認識花蓮地方產業發展歷史 ／ 探索在地藝術展覽、工藝創作及文創空間。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3：第 10、11、12 頁三合一跨頁 ＋ 互動沙龍 ==================== -->
+    <section class="mag-page" id="page-3">
+      <div class="spread-header">
+        <div class="issue-num serif">03</div>
+        <div>
+          <span class="micro-label mono">THE INTERNATIONAL TRAVELER'S PERSPECTIVE · CULTURE, ASSURANCE & TEA</span>
+          <h2 class="spread-title" data-i18n="p3_title">跨越文化的感動、無憂的款待與松林茶席手澤</h2>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 3rem;">
+        <article class="editorial-block">
+          <span class="micro-label mono" style="color: var(--bronze);">01 · CULTURAL DISCOVERY</span>
+          <h3 style="font-size: 1.25rem; color: var(--navy); margin: 0.35rem 0 0.8rem 0;" data-i18n="m10_t">超越走馬看花的真實台灣風味</h3>
+          <p style="font-size: 0.94rem; line-height: 1.85;" data-i18n="m10_p">對於遠道而來的國際旅客而言，最令人難忘的往往不是制式化的觀光景點，而是能真正走進當地生活脈絡的文化交流。這趟行程將帶領貴賓從味蕾與工藝出發——親身品嚐順應山海時令的阿美族傳統美食、聆聽原住民族與自然共生的生活智慧，並沉浸於細膩優雅的台灣茶文化之中。透過這三層感官交織，旅客能鮮明感受到不同文化之間的迷人對比，帶走對花蓮最深刻且立體的認識。</p>
+        </article>
+
+        <article class="editorial-block">
+          <span class="micro-label mono" style="color: var(--bronze);">02 · EFFORTLESS PEACE OF MIND</span>
+          <h3 style="font-size: 1.25rem; color: var(--navy); margin: 0.35rem 0 0.8rem 0;" data-i18n="m11_t">把所有登岸顧慮化為從容享受</h3>
+          <p style="font-size: 0.94rem; line-height: 1.85;" data-i18n="m11_p">當國際郵輪停靠在語言與飲食習慣截然不同的陌生港口時，旅客心中難免會有三個最真實的顧慮：擔心語言隔閡無法理解文化故事、擔心餐桌上的食物過敏原，以及最在意的「會不會趕不上郵輪離港」。為此，我們配備全程專業英語文化導覽員深度轉譯、為每位貴賓量身標註過敏原與禁忌的客製化私廚餐點，並嚴格控管車程提前返回花蓮港，讓每一位登岸的旅客都能毫無後顧之憂地沉浸在旅程中。</p>
+        </article>
+
+        <article class="editorial-block">
+          <span class="micro-label mono" style="color: var(--bronze);">03 · PINE GARDEN TEA RITUAL</span>
+          <h3 style="font-size: 1.25rem; color: var(--navy); margin: 0.35rem 0 0.8rem 0;" data-i18n="m12_t">松園別館的東方茶席與茶香記憶</h3>
+          <p style="font-size: 0.94rem; line-height: 1.85;" data-i18n="m12_p">午後時分，我們特別在老松環抱的歷史建築「松園別館」安排一場靜謐的台灣茶文化體驗。貴賓不僅能近距離認識台灣茶的風土底蘊、觀賞茶藝師行雲流水般的傳統泡茶工藝，更能一邊眺望太平洋海景、一邊細品溫潤茶湯與精緻的當地茶點。旅程尾聲，每位貴賓都將獲贈一份嚴選台灣特色茶葉作為專屬紀念品，讓這份來自花蓮的茶香在回到郵輪後依然能隨時回味。</p>
+        </article>
+      </div>
+
+      <div class="salon-box">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">OFF-MENU PRIVATE CHEF'S TABLE</span>
+            <h3 data-i18n="scratch_title">互動禮遇：用滑鼠在下方「古銅金箔」上輕輕刮拭，揭開達路鞍私廚的 VIP 隱藏版招待料理</h3>
+          </div>
+          <button class="outline-btn" style="padding: 0.25rem 0.7rem; font-size: 0.75rem;" onclick="initFoilCanvas()" data-i18n="btn_refoil">重新覆蓋金箔</button>
+        </div>
+
+        <div class="scratch-container">
+          <div class="scratch-reveal-content">
+            <span class="micro-label mono" style="color: var(--bronze);">VIP OFF-MENU GIFT UNLOCKED</span>
+            <h4 style="font-size: 1.2rem; color: var(--navy); margin: 0.3rem 0;" data-i18n="foil_h">【馬告炙烤黑潮鬼頭刀 × 部落小米酒釀迎賓特調】</h4>
+            <p style="font-size: 0.9rem;" data-i18n="foil_p">恭喜解鎖達路鞍私廚主廚為 Seabourn Encore 貴賓保留的隱藏菜單！登岸當日出示您的 VIP 通行證，午宴將免費升級此道限定山海前菜與無酒精小米氣泡特調。</p>
+          </div>
+          <canvas id="foil-canvas" width="900" height="170"></canvas>
+        </div>
+      </div>
+
+      <div class="salon-box">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">CURATOR'S TASTE SALON</span>
+            <h3 data-i18n="quiz_title">尋找您的花蓮旅行人格（為您匹配這趟行程最打動您的獨家亮點）</h3>
+          </div>
+          <button class="outline-btn" style="padding: 0.25rem 0.7rem; font-size: 0.75rem;" onclick="quizStep=0;renderTasteQuiz();" data-i18n="btn_requiz">重新測試</button>
+        </div>
+        <div id="taste-quiz-area"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4：最後揭曉全包式定價、禮賓代購數量選擇、完整預訂表單與聯絡資訊 ==================== -->
+    <section class="mag-page" id="page-4">
+      <div class="spread-header">
+        <div class="issue-num serif">04</div>
+        <div>
+          <span class="micro-label mono">ALL-INCLUSIVE TARIFF, RESERVATION & CONCIERGE CONTACT</span>
+          <h2 class="spread-title" data-i18n="p4_title">全包式尊榮定價、禮賓免提代購與貴賓席位預約</h2>
+        </div>
+      </div>
+
+      <div class="salon-box">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">TRANSPARENT ALL-INCLUSIVE TARIFF</span>
+            <h3 data-i18n="val_title">全包式貴賓禮遇定價與多幣別即時換算（全員同享尊榮禮遇，無分級加價）</h3>
+          </div>
+          <div style="display: flex; gap: 0.4rem;">
+            <button class="outline-btn active" onclick="setCurrency('USD', this)">USD $</button>
+            <button class="outline-btn" onclick="setCurrency('AUD', this)">AUD A$</button>
+            <button class="outline-btn" onclick="setCurrency('EUR', this)">EUR €</button>
+            <button class="outline-btn" onclick="setCurrency('TWD', this)">TWD NT$</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items: center;">
+          <div>
+            <div class="mono" style="font-size: 2.3rem; font-weight: 700; color: var(--navy);" id="curr-display">US$ 327 <span style="font-size: 0.9rem; font-weight: 400; color: var(--muted);">/ per guest (All-Inclusive)</span></div>
+            <p style="font-size: 0.88rem; color: var(--muted); margin: 0.4rem 0 1rem 0;" data-i18n="val_sub">全團皆享同等級 VIP 禮遇，無額外 VIP 加價。費用已全數包含：VIP 專車接送、資深英語文化導覽、七星潭海洋探索、阿美族文化館、達路鞍部落私廚午宴、松園景觀茶席、隨團攝影紀錄、旅遊保險與台灣特色茶葉紀念禮（僅額外代購伴手禮依數量計費）。</p>
+          </div>
+          <div>
+            <div class="value-bar-wrap" style="margin-top: 0;">
+              <div style="width: 34%; background: var(--navy);"></div>
+              <div style="width: 28%; background: var(--bronze);"></div>
+              <div style="width: 23%; background: #5A5852;"></div>
+              <div style="width: 15%; background: #A39D90;"></div>
+            </div>
+            <div class="mono" style="font-size: 0.74rem; color: var(--muted); display: flex; justify-content: space-between;" data-i18n="val_legend">
+              <span>■ 34% 私廚午宴與茶席</span>
+              <span>■ 28% VIP 專車與英語導覽</span>
+              <span>■ 23% 獨家文化體驗</span>
+              <span>■ 15% 攝影茶禮全險</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="salon-box">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">BESPOKE RESERVATION & CONCIERGE DESK</span>
+            <h3 data-i18n="pass_title">填寫貴賓資料、預訂人數、代購數量與備註（送出後專人主動聯繫）</h3>
+          </div>
+          <span class="mono" style="color: var(--bronze); font-weight: 700;" id="seats-left-badge">本航次精緻小團上限 16 位 · 目前尚餘 16 個名額</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="micro-label mono" data-i18n="pass_q0">1. 貴賓英文全名與郵輪艙房號碼（供我們主動聯繫與登船前送達請柬）：</label>
+            <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.6rem; margin: 0.45rem 0 0.6rem 0;">
+              <input type="text" id="guest-name-input" placeholder="英文全名 Full Name (e.g., Robert Sterling)" oninput="syncGuestDetails()" style="padding: 0.55rem 0.75rem; border: 1px solid var(--ink); background: var(--paper); font-size: 0.85rem; width: 100%;" />
+              <input type="text" id="guest-cabin-input" placeholder="艙房號 Stateroom (e.g., Suite 712)" oninput="syncGuestDetails()" style="padding: 0.55rem 0.75rem; border: 1px solid var(--ink); background: var(--paper); font-size: 0.85rem; width: 100%;" />
+            </div>
+            <div style="margin-bottom: 1.1rem;">
+              <input type="text" id="guest-contact-input" placeholder="Email 或 WhatsApp / LINE 帳號（方便我們與您確認細節）" oninput="syncGuestDetails()" style="padding: 0.55rem 0.75rem; border: 1px solid var(--ink); background: var(--paper); font-size: 0.85rem; width: 100%;" />
+            </div>
+
+            <label class="micro-label mono" data-i18n="pass_q1">2. 預訂席次人數（同行人數）：</label>
+            <div style="display: flex; gap: 0.5rem; margin: 0.45rem 0 1.1rem 0; flex-wrap: wrap;">
+              <button class="outline-btn active" onclick="updatePassSeats(1, this)">1 Guest</button>
+              <button class="outline-btn" onclick="updatePassSeats(2, this)">2 Guests</button>
+              <button class="outline-btn" onclick="updatePassSeats(3, this)">3 Guests</button>
+              <button class="outline-btn" onclick="updatePassSeats(4, this)">4 Guests</button>
+            </div>
+
+            <label class="micro-label mono" data-i18n="pass_q2">3. 選擇隨團免費贈送的台灣特色茶葉紀念品（每人一份）：</label>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.45rem 0 1.1rem 0;">
+              <button class="outline-btn active" onclick="updatePassTea('花蓮瑞穗蜜香紅茶紀念禮盒 (Honey-Scented Black Tea)', this)">蜜香紅茶禮盒</button>
+              <button class="outline-btn" onclick="updatePassTea('台灣高山烏龍茶紀念禮盒 (High-Mountain Oolong)', this)">高山烏龍禮盒</button>
+              <button class="outline-btn" onclick="updatePassTea('舞鶴柚花茶紀念禮盒 (Pomelo Blossom Tea)', this)">舞鶴柚花茶禮盒</button>
+            </div>
+
+            <label class="micro-label mono" data-i18n="pass_q3">4. 標註客製化餐點與食物過敏原需求：</label>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.45rem 0 1.1rem 0;">
+              <button class="outline-btn active" onclick="updatePassDiet('標準山海風土私廚席 (Allergen-Checked)', this)">無特殊禁忌</button>
+              <button class="outline-btn" onclick="updatePassDiet('無麩質客製菜單 (Gluten-Free)', this)">無麩質 Gluten-Free</button>
+              <button class="outline-btn" onclick="updatePassDiet('在地有機蔬食席 (Plant-Based)', this)">全素食 Vegan</button>
+            </div>
+
+            <label class="micro-label mono" data-i18n="pass_butler">5. 零購物站・禮賓免提代購（可選購數量，16:30 返港直接送上船）：</label>
+            <div style="border: 1px solid var(--line); background: var(--paper); padding: 0.85rem; margin: 0.45rem 0 1.1rem 0; display: flex; flex-direction: column; gap: 0.75rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <strong style="font-size: 0.88rem;" data-i18n="addon1_name">花蓮手工剝皮辣椒精裝禮盒</strong>
+                  <div class="mono" style="font-size: 0.78rem; color: var(--bronze);" id="addon1-price-label">US$14 per box</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <button class="outline-btn" style="padding: 0.2rem 0.6rem;" onclick="changeAddonQty(1, -1)">－</button>
+                  <span class="mono" style="min-width: 24px; text-align: center; font-weight: 700;" id="addon1-qty">0</span>
+                  <button class="outline-btn" style="padding: 0.2rem 0.6rem;" onclick="changeAddonQty(1, 1)">＋</button>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--line); padding-top: 0.75rem;">
+                <div>
+                  <strong style="font-size: 0.88rem;" data-i18n="addon2_name">部落有機小米酒釀＆原民編織杯墊組</strong>
+                  <div class="mono" style="font-size: 0.78rem; color: var(--bronze);" id="addon2-price-label">US$27 per set</div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <button class="outline-btn" style="padding: 0.2rem 0.6rem;" onclick="changeAddonQty(2, -1)">－</button>
+                  <span class="mono" style="min-width: 24px; text-align: center; font-weight: 700;" id="addon2-qty">0</span>
+                  <button class="outline-btn" style="padding: 0.2rem 0.6rem;" onclick="changeAddonQty(2, 1)">＋</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="micro-label mono" data-i18n="pass_note_l">6. 特殊需求與行程備註（例如：海鮮過敏、輪椅/無障礙協助、慶生或週年紀念）：</label>
+            <textarea id="guest-note-input" rows="2" placeholder="若有過敏食材、行動輔助需求或任何想告訴我們的事項，請在此填寫..." oninput="syncGuestDetails()" style="width: 100%; margin: 0.45rem 0 1.1rem 0; padding: 0.55rem 0.75rem; border: 1px solid var(--ink); background: var(--paper); font-size: 0.85rem; font-family: inherit;"></textarea>
+
+            <label class="micro-label mono" data-i18n="pass_q4">7. 請在下方簽名欄親筆簽署您的英文姓名：</label>
+            <canvas id="signature-pad" width="420" height="85"></canvas>
+            <div style="margin-top: 0.4rem; display: flex; justify-content: space-between;">
+              <button class="outline-btn" style="padding: 0.25rem 0.75rem; font-size: 0.75rem;" onclick="clearSignature()" data-i18n="btn_clearsig">清除重簽</button>
+              <span style="font-size: 0.78rem; color: var(--muted);" data-i18n="sig_hint">支援滑鼠與觸控簽名，即時同步至右側憑證</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="vip-pass-card">
+              <span class="micro-label mono" style="color: var(--bronze);">OFFICIAL SHORE EXCURSION VOUCHER</span>
+              <h3 style="font-size: 1.35rem; color: var(--navy); margin: 0.2rem 0 0.8rem 0;">SEABOURN ENCORE · VIP PASS</h3>
+              <div class="pass-line"><span data-i18n="v_l_guest">貴賓姓名與艙房</span><strong id="voucher-guest">未填寫（請於左側輸入）</strong></div>
+              <div class="pass-line"><span data-i18n="v_l1">航次與碼頭</span><strong class="mono">2027/12/03 · HUNX02 East Pier</strong></div>
+              <div class="pass-line"><span data-i18n="v_l2">預訂人數與行程費</span><strong class="mono" id="voucher-seats">1 Guest(s) · US$327</strong></div>
+              <div class="pass-line"><span data-i18n="v_l3">隨團免費茶葉禮</span><strong id="voucher-tea" style="max-width: 58%; text-align: right;">花蓮瑞穗蜜香紅茶紀念禮盒 (Honey-Scented Black Tea)</strong></div>
+              <div class="pass-line"><span data-i18n="v_l4">客製化餐點標示</span><strong id="voucher-diet" style="max-width: 58%; text-align: right;">標準山海風土私廚席 (Allergen-Checked)</strong></div>
+              <div class="pass-line"><span data-i18n="v_l_butler">禮賓代購清單</span><strong id="voucher-butler" style="max-width: 58%; text-align: right;">無額外加購（US$0）</strong></div>
+              <div class="pass-line"><span data-i18n="v_l_note">特殊需求備註</span><strong id="voucher-note" style="max-width: 58%; text-align: right;">無特別備註</strong></div>
+              <div class="pass-line"><span data-i18n="v_l_total">預估總金額（含代購）</span><strong class="mono" style="color: var(--bronze); font-size: 1.05rem;" id="voucher-grand-total">US$327</strong></div>
+              <div class="pass-line" style="border-bottom: none; align-items: center;">
+                <span data-i18n="v_l5">貴賓親筆簽署</span>
+                <img id="voucher-sig-preview" style="height: 38px; max-width: 180px; border-bottom: 1px solid var(--ink);" alt="Signature">
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem;">
+              <button class="editorial-cta" style="width: 100%; text-align: center;" onclick="submitBookingReservation()" data-i18n="btn_submit_booking">
+                ✓ 確認送出預訂（禮賓團隊將於 24 小時內主動與您聯繫）
+              </button>
+              <button class="outline-btn" style="width: 100%; text-align: center;" onclick="downloadVipInvitation()" data-i18n="btn_dl_invite">
+                ⬇ 下載專屬電子登岸請柬（.PNG 圖卡）
+              </button>
+            </div>
+
+            <div id="booking-confirm-banner" style="display: none; margin-top: 0.9rem; padding: 0.95rem 1rem; background: var(--navy); color: var(--paper); border-left: 4px solid var(--bronze); font-size: 0.86rem; line-height: 1.65;">
+            </div>
+
+            <div style="margin-top: 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); background: var(--paper); font-size: 0.83rem; line-height: 1.65;">
+              <div class="mono" style="color: var(--bronze); font-weight: 700; margin-bottom: 0.25rem;" data-i18n="concierge_h">NEED ASSISTANCE? · 有任何問題隨時聯絡我們</div>
+              <p style="margin-bottom: 0.35rem;" data-i18n="concierge_p">若您對行程節奏、食物過敏原、無障礙接駁或禮賓代購有任何疑問，歡迎隨時與我們的隨團禮賓團隊聯繫，我們將為您一對一安排：</p>
+              <div class="mono" style="font-size: 0.8rem; color: var(--navy);">
+                <div>• 24H 禮賓專線 / WhatsApp：<strong>+886-912-345-678</strong></div>
+                <div>• 專屬客服信箱：<strong>concierge@hualien-feast.tw</strong></div>
+                <div>• 船上服務窗口：<strong>Seabourn Square 岸上觀光禮賓櫃檯（Group 9 專案小組）</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="salon-box">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">DECEMBER MICRO-CLIMATE & ACCESSIBILITY GUIDE</span>
+            <h3 data-i18n="clim_title">2027 年 12 月 3 日花蓮三時段氣候、紳士淑女穿搭與輕鬆步行指標</h3>
+          </div>
+          <div style="display: flex; gap: 0.4rem;">
+            <button class="outline-btn active" onclick="selectClimate(0, this)" data-i18n="clim_b0">09:00 海岸早晨</button>
+            <button class="outline-btn" onclick="selectClimate(1, this)" data-i18n="clim_b1">12:00 部落午宴</button>
+            <button class="outline-btn" onclick="selectClimate(2, this)" data-i18n="clim_b2">14:00 松園午後</button>
+          </div>
+        </div>
+        <div class="grid-3" id="climate-panel"></div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <h4 style="margin-bottom: 0.6rem;" data-i18n="p9_route_h">地理動線邏輯（頁面九）</h4>
+          <table class="mag-table">
+            <tbody>
+              <tr><td data-i18n="p9_r1"><strong>（1）以花蓮港為中心，形成完整路線：</strong>從花蓮港出發，先前往北側七星潭，再往南至吉安，接著返回花蓮市區，最後回到港口，減少路線折返。</td></tr>
+              <tr><td data-i18n="p9_r2"><strong>（2）由自然景觀延伸至人文體驗：</strong>先以七星潭呈現花蓮太平洋海岸特色，再進入吉安體驗阿美族文化與飲食，最後以松園別館及文創園區呈現花蓮歷史與藝術。</td></tr>
+              <tr><td data-i18n="p9_r3"><strong>（3）控制交通時間，提升旅遊舒適度：</strong>將景點集中在花蓮市、新城及吉安周邊，降低長途移動造成的疲勞，把更多時間留給文化交流、用餐與茶席體驗。</td></tr>
+              <tr><td data-i18n="p9_r4"><strong>（4）預留郵輪登船緩衝時間：</strong>預計 16:30 返回花蓮港，距離 18:00 預計出港時間保留 90 分鐘，降低交通延誤及登船作業風險。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h4 style="margin-bottom: 0.6rem;" data-i18n="p9_sop_h">標準化服務規格 SOP 列表</h4>
+          <table class="mag-table">
+            <tbody>
+              <tr><th style="width:28%;" data-i18n="sop_1_h">接待人數</th><td data-i18n="sop_1_d">每團 12–16 人，小團制服務。</td></tr>
+              <tr><th data-i18n="sop_2_h">交通安排</th><td data-i18n="sop_2_d">VIP 專車接送，全程冷氣舒適座車。</td></tr>
+              <tr><th data-i18n="sop_3_h">語言服務</th><td data-i18n="sop_3_d">全程英文導覽，搭配在地阿美族文化接待。</td></tr>
+              <tr><th data-i18n="sop_4_h">餐飲安排</th><td data-i18n="sop_4_d">在地特色私廚料理，提供飲食禁忌與過敏需求調整。</td></tr>
+              <tr><th data-i18n="sop_5_h">安全保障</th><td data-i18n="sop_5_d">旅遊保險、行前需求確認及天候備案。</td></tr>
+              <tr><th data-i18n="sop_6_h">服務特色</th><td data-i18n="sop_6_d">不安排強迫購物，重視文化交流與個人化體驗。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5：主辦方營運後台系統（簡報展示專用） ==================== -->
+    <section class="mag-page backoffice-mode" id="page-5">
+      <div class="backoffice-topbar mono">
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <span class="backoffice-badge">INTERNAL BACKOFFICE · 簡報展示切換視角</span>
+          <span style="font-size: 0.8rem; letter-spacing: 0.05em;">SEABOURN ENCORE (HUNX02) · OPERATOR CONSOLE</span>
+        </div>
+        <div style="font-size: 0.75rem; color: #CFC9BC;">
+          系統說明：前台（01–04）為旅客端特刊 ｜ 本頁為第九組策劃團隊與主辦方營運後台
+        </div>
+      </div>
+
+      <div class="spread-header" style="margin-bottom: 2rem;">
+        <div class="issue-num mono" style="font-size: 2.4rem;">ADMIN</div>
+        <div>
+          <span class="micro-label mono" style="color: var(--bronze);">GROUP 9 EXECUTIVE BACKEND · MANIFEST, STRATEGY & COST MODEL</span>
+          <h2 class="spread-title" data-i18n="p5_title">主辦方營運後台：旅客預訂名單、商業策略與財務試算</h2>
+        </div>
+      </div>
+  
+
+      <div class="salon-box" style="border: 1.5px solid var(--navy);">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">ORGANIZER CONCIERGE DASHBOARD · LIVE GUEST MANIFEST</span>
+            <h3>主辦方預訂名單總覽（供禮賓團隊主動聯繫與核對需求）</h3>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="mono" style="font-size: 0.82rem; padding: 0.35rem 0.7rem; background: var(--paper-alt); border: 1px solid var(--line);" id="manifest-count-badge">已收單：0 組（共 0 位貴賓）</span>
+            <button class="outline-btn" style="padding: 0.35rem 0.75rem; font-size: 0.78rem;" onclick="exportGuestManifestCSV()">⬇ 匯出聯絡名單 (.CSV)</button>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="mag-table" style="margin-bottom: 0;">
+            <thead>
+              <tr>
+                <th>貴賓英文全名</th>
+                <th>艙房號碼</th>
+                <th>聯絡方式</th>
+                <th>人數</th>
+                <th>免費茶禮 & 飲食標註</th>
+                <th>禮賓代購項目</th>
+                <th>特殊需求備註</th>
+                <th>預估總額</th>
+              </tr>
+            </thead>
+            <tbody id="organizer-manifest-tbody">
+              <tr>
+                <td colspan="8" style="text-align: center; color: var(--muted); padding: 1.2rem;">目前尚無預訂紀錄。當貴賓於「04 禮遇定價與 VIP 預訂」送出資料後，姓名、艙房號、聯絡方式與備註將即時顯示於此處。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.3rem; color: var(--navy); margin-bottom: 0.9rem;" data-i18n="ap_s1_h">一、市場策略分析（行銷 4P / SWOT / 九宮格 BMC）</h3>
+      <div style="display: flex; gap: 0.8rem; margin-bottom: 1.4rem;">
+        <button class="outline-btn active" onclick="switchAppendixTab('ap-4p', this)">行銷 4P 分析</button>
+        <button class="outline-btn" onclick="switchAppendixTab('ap-swot', this)">SWOT 交叉矩陣</button>
+        <button class="outline-btn" onclick="switchAppendixTab('ap-bmc', this)">九宮格商業模式圖</button>
+      </div>
+
+      <div id="ap-4p" class="ap-panel">
+        <div class="grid-2" style="margin-bottom: 2.2rem;">
+          <div class="editorial-block">
+            <h4>Product（產品）</h4>
+            <p style="font-size:0.88rem;color:var(--muted);">以花蓮在地文化與風土為核心，打造高端、深度且具有專屬感的岸上觀光體驗。</p>
+            <ul style="padding-left:1.1rem;font-size:0.88rem;margin-top:0.4rem;">
+              <li><strong>文化體驗：</strong>安排原住民文化交流，認識阿美族生活文化與傳統智慧。</li>
+              <li><strong>特色餐飲：</strong>以花蓮在地食材設計私廚料理，呈現山海風味。</li>
+              <li><strong>茶文化體驗：</strong>透過專業茶席，感受臺灣茶文化與品茗藝術。</li>
+              <li><strong>精緻服務：</strong>採小團制，最多 16 人，搭配專人接待、舒適交通及英文導覽。</li>
+              <li><strong>專屬紀念：</strong>贈送台灣特色茶葉作為旅程紀念。</li>
+            </ul>
+          </div>
+          <div class="editorial-block">
+            <h4>Price（價格）</h4>
+            <p style="font-size:0.88rem;color:var(--muted);">採取高價值、高品質的差異化定價，而非以低價吸引大量旅客。</p>
+            <ul style="padding-left:1.1rem;font-size:0.88rem;margin-top:0.4rem;">
+              <li><strong>高端定價：</strong>建議每人售價 NT$10,800，定位精品岸上觀光產品。</li>
+              <li><strong>價值導向：</strong>價格反映小團制、私人餐飲、文化交流及專業服務。</li>
+              <li><strong>控制團體規模：</strong>最多 16 人，維持體驗品質與服務細緻度。</li>
+              <li><strong>透明收費：</strong>將交通、餐飲、活動、導覽及紀念禮品納入套裝價格，避免額外消費壓力。</li>
+            </ul>
+          </div>
+          <div class="editorial-block">
+            <h4>Place（通路）</h4>
+            <p style="font-size:0.88rem;color:var(--muted);">以國際郵輪旅客為主要客群，透過郵輪通路及高端旅遊服務平台接觸潛在消費者。</p>
+            <ul style="padding-left:1.1rem;font-size:0.88rem;margin-top:0.4rem;">
+              <li><strong>郵輪合作：</strong>與 Seabourn 等高端郵輪公司洽談岸上觀光合作。</li>
+              <li><strong>旅行社通路：</strong>透過具備國際郵輪操作經驗的旅行社銷售。</li>
+              <li><strong>線上預訂：</strong>建立英文行程介紹與預約資訊，方便海外旅客事前了解。</li>
+              <li><strong>港口接駁：</strong>以花蓮港為起點，串聯花蓮市區及吉安周邊體驗場域。</li>
+            </ul>
+          </div>
+          <div class="editorial-block">
+            <h4>Promotion（推廣）</h4>
+            <p style="font-size:0.88rem;color:var(--muted);">強調花蓮獨有的文化深度與精緻體驗，讓旅客感受到這不只是觀光，而是一場地方生活的探索。</p>
+            <ul style="padding-left:1.1rem;font-size:0.88rem;margin-top:0.4rem;">
+              <li><strong>故事行銷：</strong>以原住民文化、在地食材及茶文化作為品牌故事。</li>
+              <li><strong>視覺行銷：</strong>透過山海景觀、私廚料理及茶席照片呈現行程質感。</li>
+              <li><strong>精準行銷：</strong>鎖定重視文化、自然、飲食品質的歐美高端郵輪客群。</li>
+              <li><strong>口碑行銷：</strong>鼓勵旅客分享體驗，建立高端小團旅遊的品牌形象。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="ap-swot" class="ap-panel" style="display:none; margin-bottom:2.2rem;">
+        <div class="grid-2" style="margin-bottom:1.2rem;">
+          <div class="editorial-block"><h4>S（優勢）</h4><ul style="padding-left:1.1rem;font-size:0.88rem;"><li>花蓮山海景觀具有高度辨識度。</li><li>原住民文化特色鮮明。</li><li>在地食材與茶文化具體驗價值。</li><li>小團制能提供高品質服務。</li></ul></div>
+          <div class="editorial-block"><h4>W（弱勢）</h4><ul style="padding-left:1.1rem;font-size:0.88rem;"><li>國際知名度相較高雄、基隆較低。</li><li>高端餐飲與文化體驗供應商有限。</li><li>小團制使單位營運成本較高。</li><li>英語接待及國際服務人力需求高。</li></ul></div>
+          <div class="editorial-block"><h4>O（機會）</h4><ul style="padding-left:1.1rem;font-size:0.88rem;"><li>國際旅客對深度文化旅遊的需求。</li><li>高端郵輪市場重視獨特岸上體驗。</li><li>永續旅遊及地方創生受到重視。</li><li>可串聯在地部落、餐飲及茶產業。</li></ul></div>
+          <div class="editorial-block"><h4>T（威脅）</h4><ul style="padding-left:1.1rem;font-size:0.88rem;"><li>天候、地震等自然因素可能影響行程。</li><li>郵輪靠港時間及航線具有不確定性。</li><li>高雄、基隆等港口具有成熟觀光資源。</li><li>高端旅客對服務品質要求較高。</li></ul></div>
+        </div>
+        <table class="mag-table">
+          <tbody>
+            <tr><th style="width:20%;">SO 優勢機會</th><td>結合花蓮山海景觀與原住民文化，發展具有地方特色的高端文化體驗。</td></tr>
+            <tr><th>WO 劣勢機會</th><td>與在地業者及國際旅行社合作，補足國際行銷與接待能力。</td></tr>
+            <tr><th>ST 優勢威脅</th><td>透過小團制、專屬服務與差異化行程，避免與大型城市觀光路線直接競爭。</td></tr>
+            <tr><th>WT 劣勢威脅</th><td>建立雨天備案、交通備援及供應商合作機制，降低自然災害與營運風險。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="ap-bmc" class="ap-panel" style="display:none; margin-bottom:2.2rem;">
+        <div class="grid-3">
+          <div class="editorial-block"><strong>目標客群 WHO</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>45–70歲高端郵輪旅客</li><li>歐美、澳洲、紐西蘭旅客</li><li>重視文化、美食與舒適度的旅客</li><li>追求深度體驗的高消費族群</li></ul></div>
+          <div class="editorial-block"><strong>旅行主題 WHY / WHAT：花蓮・山海之宴</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>原住民文化交流</li><li>山海風土私廚料理</li><li>臺灣特色茶席</li><li>高端文化慢旅</li></ul></div>
+          <div class="editorial-block"><strong>必訪體驗 PRODUCT</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>原住民文化深度交流</li><li>太平洋海岸景觀</li><li>在地私廚山海饗宴</li><li>專業茶師特色茶席</li></ul></div>
+          <div class="editorial-block"><strong>日期天數 WHEN</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>郵輪靠港當日｜一日岸上觀光</li><li>09:00–16:30</li><li>建議 12 月初出團</li><li>12–16 人精緻小團</li></ul></div>
+          <div class="editorial-block"><strong>路線交通 WHERE / HOW</strong><p style="font-size:0.85rem;">花蓮港 → 原住民族文化體驗 → 南濱公園 → 私廚餐廳 → 茶席體驗 → 花蓮港</p><ul style="padding-left:1rem;font-size:0.86rem;"><li>高端專車接送</li><li>車程以 20 分鐘內為目標，最長不超過 25 分鐘</li></ul></div>
+          <div class="editorial-block"><strong>住宿餐食 EXPERIENCE</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>住宿：郵輪船上住宿</li><li>午餐：花蓮在地食材私廚料理</li><li>下午茶：臺灣特色茶席與茶點</li><li>提供飲食禁忌及過敏需求安排</li></ul></div>
+          <div class="editorial-block"><strong>預算定價 PRICE</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>建議售價：NT$10,800／人</li><li>以 16 人為上限</li><li>包含交通、導覽、體驗、餐飲及紀念禮品</li><li>高端價值導向定價</li></ul></div>
+          <div class="editorial-block"><strong>風險備案 SWOT</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>優勢：山海景觀、原住民文化</li><li>劣勢：國際知名度較低、營運成本高</li><li>機會：高端郵輪深度旅遊需求</li><li>威脅：天候、地震及郵輪靠港異動</li><li>備案：室內替代活動、交通備援</li></ul></div>
+          <div class="editorial-block"><strong>亮點呈現 PROMOTION</strong><ul style="padding-left:1rem;font-size:0.86rem;"><li>文化獨家：原住民深度交流</li><li>味覺獨家：山海私廚饗宴</li><li>體驗獨家：專屬茶席</li><li>強調小團制、無購物壓力及尊榮服務</li></ul></div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.3rem; color: var(--navy); margin: 1.8rem 0 0.9rem 0;">二、實際場地與交通接駁合作資源（頁面七）</h3>
+      <table class="mag-table">
+        <thead><tr><th style="width:24%;">環節 / 車隊</th><th style="width:28%;">單位名稱 / 車型</th><th>合作內容與聯絡資訊</th></tr></thead>
+        <tbody>
+          <tr><td><strong>七星潭海洋探索</strong></td><td>洄遊吧食魚體驗館</td><td>食魚教育、海洋生態及永續漁業介紹</td></tr>
+          <tr><td><strong>阿美族文化交流</strong></td><td>吉安鄉阿美族文化館</td><td>阿美族歷史文化導覽、文化展示與交流</td></tr>
+          <tr><td><strong>部落風土午宴</strong></td><td>達路鞍原住民風味餐廳</td><td>花蓮在地美食餐廳（在地食材、野菜料理及特色私廚午宴）</td></tr>
+          <tr><td><strong>太平洋景觀茶席</strong></td><td>松園別館</td><td>茶席場地、茶藝師及在地茶品合作</td></tr>
+          <tr><td><strong>百年酒廠工藝漫遊</strong></td><td>花蓮文化創意產業園區</td><td>園區導覽、歷史建築與地方工藝介紹</td></tr>
+          <tr><td><strong>1. 紳登通運有限公司</strong></td><td>20、21、23、30、45 人座</td><td>花蓮在地車隊，提供團體包車及遊覽車服務。電話：<span class="mono">03-826-4449</span>（車型選擇多，可依旅客人數安排較舒適的中型巴士）</td></tr>
+          <tr><td><strong>2. 長城國際通運</strong></td><td>19 人座原裝中型巴士，另有大型遊覽車</td><td>提供團體包車、接駁及旅遊服務。電話：<span class="mono">0910-677-922</span>（有中型巴士選擇，適合小團體接待）</td></tr>
+          <tr><td><strong>3. 中港國際租車</strong></td><td>20 人座中巴、22 座三排豪華座艙及大型遊覽車</td><td>提供花蓮港、車站及各地包車接送。電話：<span class="mono">03-832-6755</span>（有三排座椅的車型選擇，較符合高端小團體的舒適需求）</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size: 1.3rem; color: var(--navy); margin: 2.2rem 0 0.9rem 0;">三、成本預估與建議售價（頁面十三）</h3>
+      <div class="grid-2" style="margin-bottom: 2.2rem;">
+        <div>
+          <table class="mag-table">
+            <thead><tr><th style="width:36%;">成本項目</th><th style="width:18%;">金額</th><th>明細說明</th></tr></thead>
+            <tbody>
+              <tr><td>1. VIP 專車接送</td><td class="mono">$15,000</td><td>20 人座舒適中巴、司機及港口接送</td></tr>
+              <tr><td>2. 英文導覽人員</td><td class="mono">$8,000</td><td>全程英文接待與行程解說</td></tr>
+              <tr><td>3. 七星潭海洋體驗</td><td class="mono">$12,000</td><td>海洋教育及客製化團體體驗</td></tr>
+              <tr><td>4. 阿美族文化導覽</td><td class="mono">$4,000</td><td>文化館導覽及在地文化解說</td></tr>
+              <tr><td>5. 午餐費用</td><td class="mono">$14,400</td><td>每人 $900，達路鞍原住民風味餐廳</td></tr>
+              <tr><td>6. 茶席體驗</td><td class="mono">$14,400</td><td>茶藝師、茶品、茶點及場地安排</td></tr>
+              <tr><td>7. 景點門票</td><td class="mono">$800</td><td>松園別館團體票估算</td></tr>
+              <tr><td>8. 特色伴手禮</td><td class="mono">$4,800</td><td>每人 $300（台灣特色茶葉）</td></tr>
+              <tr><td>9. 隨團攝影</td><td class="mono">$6,000</td><td>活動紀錄及照片整理</td></tr>
+              <tr><td>10. 保險及行政雜支</td><td class="mono">$4,000</td><td>旅平險、行政及其他支出</td></tr>
+              <tr><td><strong>成本小計</strong></td><td class="mono"><strong>$83,400</strong></td><td>—</td></tr>
+              <tr><td><strong>預備金（10%）</strong></td><td class="mono"><strong>$8,340</strong></td><td>應付臨時支出</td></tr>
+              <tr style="border-bottom:2px solid var(--ink);"><td><strong>總成本</strong></td><td class="mono"><strong>$91,740</strong></td><td>16 人基準總成本</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="salon-box" style="margin-bottom: 0;">
+          <span class="micro-label mono" style="color: var(--bronze);">PRICING & LIVE MARGIN SIMULATOR</span>
+          <h4 style="font-size: 1.2rem; margin: 0.3rem 0;">建議售價：每人 NT$10,800（約 US$327）</h4>
+          <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 0.9rem;">12–16 人精品小團｜依 2026 年 12 月 11 日參考匯率換算，實際金額可能隨匯率變動。</p>
+          <p style="font-size: 0.86rem; margin-bottom: 0.7rem;"><strong>售價包含：</strong>1. 花蓮港 VIP 專車接送 ／ 2. 全程英文導覽服務 ／ 3. 七星潭海洋探索體驗 ／ 4. 阿美族文化館導覽 ／ 5. 達路鞍原住民特色午宴 ／ 6. 松園別館景觀茶席 ／ 7. 花蓮文創園區參訪 ／ 8. 旅遊保險及台灣特色茶葉紀念品。</p>
+          <p style="font-size: 0.86rem; margin-bottom: 1.1rem;"><strong>定價理由：</strong>這不是一般的花蓮市區觀光行程，而是結合太平洋海洋文化、阿美族文化、在地特色料理與台灣茶文化的高端岸上體驗。採取小團制、專車接送及英文導覽，能提高服務品質，也能與一般大眾旅遊產品做出區隔。</p>
+
+          <div style="border-top: 1px solid var(--ink); padding-top: 0.9rem;">
+            <label class="micro-label mono">拖動模擬成團人數：<strong id="mag-pax-num" style="color:var(--ink);">16</strong> 人</label>
+            <input type="range" min="12" max="16" value="16" style="width:100%; accent-color:var(--navy); margin:0.4rem 0 0.8rem 0;" oninput="updateMagFinance(this.value)">
+            <div class="pass-line"><span>預估總營收</span><strong class="mono" id="mag-rev">NT$172,800</strong></div>
+            <div class="pass-line"><span>動態總成本（含 10% 預備金）</span><strong class="mono" id="mag-cost">NT$91,740</strong></div>
+            <div class="pass-line" style="border-bottom:none;"><span>預估淨利潤 / 毛利率</span><strong class="mono" style="color:var(--bronze);" id="mag-profit">NT$81,060 (46.9%)</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.3rem; color: var(--navy); margin: 2rem 0 0.9rem 0;">四、風險管理與應變矩陣（頁面十四）</h3>
+      <table class="mag-table">
+        <thead><tr><th style="width:24%;">潛在風險情境</th><th>標準應變措施</th></tr></thead>
+        <tbody>
+          <tr><td><strong>天候不佳</strong></td><td>七星潭戶外活動視天候調整，必要時改為室內海洋教育體驗。</td></tr>
+          <tr><td><strong>交通延誤</strong></td><td>預留交通緩衝時間，必要時優先縮短文創園區停留時間，確保準時返港。</td></tr>
+          <tr><td><strong>旅客身體不適</strong></td><td>隨團備妥基本急救用品，必要時協助就醫及聯繫緊急救援。</td></tr>
+          <tr><td><strong>飲食過敏</strong></td><td>行前蒐集飲食禁忌、過敏資訊及素食需求，提前通知餐廳。</td></tr>
+          <tr><td><strong>文化體驗取消</strong></td><td>預先聯繫文化館及合作單位，準備替代文化導覽方案。</td></tr>
+          <tr><td><strong>旅客走失或集合延誤</strong></td><td>設定集合時間與地點，安排英文導覽人員清點人數。</td></tr>
+          <tr><td><strong>郵輪延誤靠港</strong></td><td>與船方及港口保持聯繫，彈性調整行程；若可用時間不足，優先保留核心體驗，取消非必要景點。</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 封底正式落款（Colophon） -->
+      <div style="margin-top: 3rem; border-top: 2.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); padding: 1.4rem 1.2rem; background: var(--paper-alt); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span class="micro-label mono" style="color: var(--bronze);">BACK COVER · EDITORIAL COLOPHON</span>
+          <h4 style="font-size: 1.2rem; color: var(--navy); margin-top: 0.2rem;">花蓮・山海之宴｜璽寶安可號（Seabourn Encore）專屬岸上觀光企劃特刊</h4>
+        </div>
+        <div style="text-align: right;">
+          <div style="font-weight: 700; font-size: 1rem; color: var(--navy);">第九組（Group 9）</div>
+          <div class="mono" style="font-size: 0.85rem; color: var(--ink); margin-top: 0.2rem;">01576035 彭鬆彬 ｜ 01376022 陳宣羽 ｜ 01376024 歐瑃糴</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 雜誌底部翻頁控制欄 -->
+  <footer class="magazine-footer">
+    <button class="outline-btn" onclick="prevPage()" data-i18n="foot_prev">← 上一跨頁 (PREVIOUS)</button>
+    <div style="text-align: center;">
+      <div style="font-weight: 700; font-size: 0.82rem; color: var(--navy);">第九組｜01576035 彭鬆彬・01376022 陳宣羽・01376024 歐瑃糴</div>
+      <div class="mono" style="font-size: 0.7rem; color: var(--muted);" data-i18n="foot_hint">可使用鍵盤左右方向鍵 ← → 翻閱特刊</div>
+    </div>
+    <button class="outline-btn" onclick="nextPage()" data-i18n="foot_next">下一跨頁 (NEXT) →</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
