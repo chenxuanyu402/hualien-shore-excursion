@@ -24,6 +24,27 @@ const i18nDict = {
     cov_cta1: "翻開特刊第一頁 · 探索航程 ➔",
     cov_cta2: "前往預約 VIP 席位",
     audio_ocean_label: "七星潭太平洋海浪拍打礫石聲景（點擊聆聽）",
+    voy_title: "璽寶安可號 31 天跨國航程全覽：從東京到新加坡，第 14 天遇見花蓮",
+    voy_desc: "本航次自日本東京啟航，一路南下串聯東北亞繁華都會與東南亞熱帶海灣。在連續造訪大阪、釜山、首爾、上海等世界級大都會後，<strong>第 14 天（2027/12/03）靠泊花蓮港</strong>，成為整趟長航程中最適合放慢步調、走入太平洋山海與原住民部落生活的靜謐轉折。",
+    voy_leg1_h: "DAYS 01 – 12 · 東北亞都會巡禮",
+    voy_d1: "<strong>Day 01 (11/20)</strong> 東京 Tokyo（19:00 啟航）",
+    voy_d3: "<strong>Day 03 (11/22)</strong> 大阪 Osaka（07:00–21:00）",
+    voy_d4: "<strong>Day 04 (11/23)</strong> 關門海峽巡航 Kanmon Straits",
+    voy_d5: "<strong>Day 05 (11/24)</strong> 釜山 Busan（08:00–18:00）",
+    voy_d7: "<strong>Day 07–08 (11/26–27)</strong> 仁川 / 首爾過夜（離港 16:00）",
+    voy_d10: "<strong>Day 10–11 (11/29–30)</strong> 上海寶山過夜（離港 17:00）",
+    voy_leg2_h: "DAYS 13 – 17 · 黑潮海島與台灣雙港",
+    voy_d13: "<strong>Day 13 (12/02)</strong> 宮古島 Miyakojima（07:00–16:00）",
+    voy_d14: "<strong>★ Day 14 (12/03) 花蓮 Hualien（08:00–18:00）</strong><br><span style='font-size: 0.78rem; color: #E5C697;'>本特刊專屬：山海之宴 7.5 小時私人沙龍</span>",
+    voy_d15: "<strong>Day 15 (12/04)</strong> 基隆 / 台北 Keelung",
+    voy_d17: "<strong>Day 17 (12/06)</strong> 香港 Hong Kong（07:00–21:00）",
+    voy_leg3_h: "DAYS 19 – 31 · 中南半島至獅城",
+    voy_d19: "<strong>Day 19 (12/08)</strong> 下龍灣 Halong Bay（08:00–21:00）",
+    voy_d21: "<strong>Day 21 (12/10)</strong> 峴港 / 會安 Da Nang（08:00–18:00）",
+    voy_d23: "<strong>Day 23–24 (12/12–13)</strong> 胡志明市過夜（離港 16:00）",
+    voy_d26: "<strong>Day 26 (12/15)</strong> 西哈努克城 Sihanoukville",
+    voy_d27: "<strong>Day 27–28 (12/16–17)</strong> 泰國庫庫島 ➔ 林查班（曼谷）",
+    voy_d31: "<strong>Day 31 (12/20)</strong> 新加坡 Singapore（07:00 抵達）",
     p1_title: "靠泊營運規格、花蓮港魅力與尊榮小團體驗",
     p1_why_title: "為什麼選擇花蓮港｜三大不可取代的風土魅力",
     adv1_t: "自然景觀獨特，目的地辨識度高", adv1_d: "花蓮背山面海，擁有太平洋海岸與中央山脈景觀。",
@@ -134,6 +155,27 @@ const i18nDict = {
     cov_cta1: "OPEN ISSUE 01 · EXPLORE VOYAGE ➔",
     cov_cta2: "RESERVE VIP SEAT",
     audio_ocean_label: "Pacific Waves Rolling Over Qixingtan Pebbles (Click to Listen)",
+    voy_title: "Seabourn Encore 31-Day Grand Voyage: Tokyo to Singapore, Meeting Hualien on Day 14",
+    voy_desc: "Sailing southward from Tokyo to Singapore, this 31-day journey links Northeast Asia's dynamic metropolises with Southeast Asia's tropical bays. After high-energy calls in Osaka, Busan, Seoul, and Shanghai, <strong>arriving at Hualien on Day 14 (Dec 3, 2027)</strong> offers the ideal serene interlude to slow down amid Pacific mountains, sea, and living indigenous heritage.",
+    voy_leg1_h: "DAYS 01 – 12 · NORTHEAST ASIA METROPOLISES",
+    voy_d1: "<strong>Day 01 (11/20)</strong> Tokyo, Japan (Departs 19:00)",
+    voy_d3: "<strong>Day 03 (11/22)</strong> Osaka, Japan (07:00–21:00)",
+    voy_d4: "<strong>Day 04 (11/23)</strong> Scenic Cruising Kanmon Straits",
+    voy_d5: "<strong>Day 05 (11/24)</strong> Busan, South Korea (08:00–18:00)",
+    voy_d7: "<strong>Day 07–08 (11/26–27)</strong> Incheon / Seoul Overnight (Departs 16:00)",
+    voy_d10: "<strong>Day 10–11 (11/29–30)</strong> Shanghai Baoshan Overnight (Departs 17:00)",
+    voy_leg2_h: "DAYS 13 – 17 · KUROSHIO ISLES & TAIWAN PORTS",
+    voy_d13: "<strong>Day 13 (12/02)</strong> Miyakojima, Japan (07:00–16:00)",
+    voy_d14: "<strong>★ Day 14 (12/03) Hualien, Taiwan (08:00–18:00)</strong><br><span style='font-size: 0.78rem; color: #E5C697;'>Featured Dossier: 7.5-Hr Feast of Mountains & Sea Salon</span>",
+    voy_d15: "<strong>Day 15 (12/04)</strong> Keelung / Taipei, Taiwan",
+    voy_d17: "<strong>Day 17 (12/06)</strong> Hong Kong (07:00–21:00)",
+    voy_leg3_h: "DAYS 19 – 31 · INDOCHINA TO SINGAPORE",
+    voy_d19: "<strong>Day 19 (12/08)</strong> Halong Bay, Vietnam (08:00–21:00)",
+    voy_d21: "<strong>Day 21 (12/10)</strong> Da Nang / Hoi An, Vietnam (08:00–18:00)",
+    voy_d23: "<strong>Day 23–24 (12/12–13)</strong> Ho Chi Minh City Overnight (Departs 16:00)",
+    voy_d26: "<strong>Day 26 (12/15)</strong> Sihanoukville, Cambodia",
+    voy_d27: "<strong>Day 27–28 (12/16–17)</strong> Ko Kood ➔ Laem Chabang (Bangkok), Thailand",
+    voy_d31: "<strong>Day 31 (12/20)</strong> Singapore (Arrives 07:00)",
     p1_title: "Port Specifications, Hualien Allure & Intimate Small-Group Experience",
     p1_why_title: "Why Port of Hualien · Three Irreplaceable Terroir Pillars",
     adv1_t: "Iconic Mountain-Meets-Sea Topography", adv1_d: "Framed between the Pacific Ocean and Taiwan's Central Mountain Range with unmistakable coastal drama.",
@@ -231,6 +273,8 @@ const i18nDict = {
 
 function toggleLanguage() {
   currentLang = currentLang === "zh" ? "en" : "zh";
+  document.documentElement.lang = currentLang === "en" ? "en" : "zh-Hant";
+  window.dispatchEvent(new Event("languagechange"));
   document.getElementById("lang-btn").textContent = currentLang === "zh" ? "EN / 繁中" : "繁中 / EN";
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const key = el.getAttribute("data-i18n");
@@ -868,3 +912,157 @@ function updateMagFinance(pax) {
   document.getElementById("mag-cost").textContent = `NT$${totalCost.toLocaleString()}`;
   document.getElementById("mag-profit").textContent = `NT$${profit.toLocaleString()} (${margin}%)`;
 }
+// ==================== 真人語音導覽與歌謠播放器邏輯 ====================
+(function initMagazineAudioPlayers() {
+  const players = document.querySelectorAll('.voice-guide-bar');
+  if (!players.length) return;
+
+  const speeds = [1, 1.25, 1.5, 2];
+  let activeAudio = null;
+  let activeBar = null;
+
+  function formatTime(sec) {
+    if (!isFinite(sec) || sec < 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function getCurrentLang() {
+    // 偵測目前網頁語系（支援 html lang 或現有語系切換狀態）
+    const htmlLang = (document.documentElement.lang || '').toLowerCase();
+    if (htmlLang.startsWith('en')) return 'en';
+    const activeLangBtn = document.querySelector('[data-lang].active, .lang-btn.active');
+    if (activeLangBtn && activeLangBtn.dataset.lang === 'en') return 'en';
+    return 'zh';
+  }
+
+  function stopActiveAudio() {
+    if (activeAudio) {
+      activeAudio.pause();
+    }
+    if (activeBar) {
+      activeBar.classList.remove('is-playing');
+      const btn = activeBar.querySelector('.vg-btn-play');
+      const isEn = getCurrentLang() === 'en';
+      if (btn) btn.textContent = isEn ? '▶ Play' : '▶ 播放';
+    }
+    activeAudio = null;
+    activeBar = null;
+  }
+
+  players.forEach((bar) => {
+    const playBtn = bar.querySelector('.vg-btn-play');
+    const speedBtn = bar.querySelector('.vg-btn-speed');
+    const timeEl = bar.querySelector('.vg-time');
+    const titleEl = bar.querySelector('.vg-title');
+
+    const audio = new Audio();
+    audio.preload = 'metadata';
+
+    let currentLang = getCurrentLang();
+    audio.src = currentLang === 'en' ? bar.dataset.audioEn : bar.dataset.audioZh;
+
+    function syncLanguageUI(lang, keepPlaying = false) {
+      const wasPlaying = !audio.paused;
+      currentLang = lang;
+      const newSrc = lang === 'en' ? bar.dataset.audioEn : bar.dataset.audioZh;
+
+      if (titleEl) {
+        titleEl.textContent = lang === 'en' ? titleEl.dataset.titleEn : titleEl.dataset.titleZh;
+      }
+
+      if (audio.getAttribute('data-loaded-src') !== newSrc) {
+        audio.src = newSrc;
+        audio.setAttribute('data-loaded-src', newSrc);
+        audio.playbackRate = parseFloat(speedBtn.dataset.speed || '1');
+      }
+
+      if (wasPlaying || keepPlaying) {
+        audio.play().catch(() => {});
+        playBtn.textContent = lang === 'en' ? '⏸ Pause' : '⏸ 暫停';
+      } else {
+        playBtn.textContent = lang === 'en' ? '▶ Play' : '▶ 播放';
+      }
+    }
+
+    // 初始化標題與按鈕文字
+    syncLanguageUI(currentLang, false);
+
+    audio.addEventListener('loadedmetadata', () => {
+      timeEl.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      timeEl.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+    });
+
+    audio.addEventListener('ended', () => {
+      bar.classList.remove('is-playing');
+      playBtn.textContent = getCurrentLang() === 'en' ? '▶ Play' : '▶ 播放';
+      audio.currentTime = 0;
+      if (activeBar === bar) {
+        activeAudio = null;
+        activeBar = null;
+      }
+    });
+
+    // 播放 / 暫停按鈕
+    playBtn.addEventListener('click', () => {
+      const lang = getCurrentLang();
+      if (lang !== currentLang) {
+        syncLanguageUI(lang, false);
+      }
+
+      if (audio.paused) {
+        if (activeAudio && activeAudio !== audio) {
+          stopActiveAudio();
+        }
+        audio.playbackRate = parseFloat(speedBtn.dataset.speed || '1');
+        audio.play().then(() => {
+          bar.classList.add('is-playing');
+          playBtn.textContent = lang === 'en' ? '⏸ Pause' : '⏸ 暫停';
+          activeAudio = audio;
+          activeBar = bar;
+        }).catch((err) => {
+          console.warn('音檔載入失敗，請確認路徑:', audio.src, err);
+        });
+      } else {
+        audio.pause();
+        bar.classList.remove('is-playing');
+        playBtn.textContent = lang === 'en' ? '▶ Play' : '▶ 播放';
+        activeAudio = null;
+        activeBar = null;
+      }
+    });
+
+    // 倍速切換按鈕（1x -> 1.25x -> 1.5x -> 2x）
+    speedBtn.addEventListener('click', () => {
+      const cur = parseFloat(speedBtn.dataset.speed || '1');
+      const next = speeds[(speeds.indexOf(cur) + 1) % speeds.length];
+      speedBtn.dataset.speed = String(next);
+      speedBtn.textContent = `${next}x`;
+      audio.playbackRate = next;
+    });
+
+    // 供外部語系切換時呼叫
+    bar._syncLang = syncLanguageUI;
+  });
+
+ // 直接監聽 toggleLanguage() 發出的語系切換通知
+  window.addEventListener('languagechange', () => {
+    const newLang = getCurrentLang();
+    stopActiveAudio();
+    players.forEach((bar) => {
+      if (bar._syncLang) bar._syncLang(newLang, false);
+    });
+  });
+
+  // 切換頁面分頁時，自動暫停正在播放的語音避免重疊
+  document.addEventListener('click', (e) => {
+    const navTrigger = e.target.closest('.nav-btn, [data-target], .page-nav');
+    if (navTrigger && activeAudio) {
+      stopActiveAudio();
+    }
+  });
+})();

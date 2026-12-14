@@ -561,3 +561,90 @@ body.edit-media-mode .upload-overlay-btn {
   font-weight: 700;
   letter-spacing: 0.08em;
 }
+/* ==================== 雜誌風真人語音導覽與歌謠播放器 ==================== */
+.voice-guide-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  background: var(--paper-alt, #F4EFE6);
+  border: 1px solid var(--line, #D8CFC2);
+  border-left: 3px solid var(--bronze, #9E7B4F);
+  padding: 0.75rem 1rem;
+  margin: 1.1rem 0 1.4rem 0;
+}
+
+.voice-guide-bar.is-playing {
+  border-color: var(--bronze, #9E7B4F);
+  background: #EFE8DC;
+}
+
+.vg-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.vg-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--bronze, #9E7B4F);
+  font-weight: 700;
+}
+
+.vg-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy, #162436);
+}
+
+.vg-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vg-btn-play {
+  background: var(--navy, #162436);
+  color: var(--paper, #FAF7F2);
+  border: none;
+  padding: 0.42rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.vg-btn-play:hover {
+  opacity: 0.88;
+}
+
+.voice-guide-bar.is-playing .vg-btn-play {
+  background: var(--bronze, #9E7B4F);
+}
+
+.vg-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--muted, #5C6470);
+  min-width: 5.2rem;
+  text-align: center;
+}
+
+.vg-btn-speed {
+  background: transparent;
+  color: var(--navy, #162436);
+  border: 1px solid var(--line, #D8CFC2);
+  padding: 0.35rem 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vg-btn-speed:hover {
+  border-color: var(--navy, #162436);
+}

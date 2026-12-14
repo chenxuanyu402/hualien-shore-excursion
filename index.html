@@ -13,6 +13,19 @@
 </head>
 <body>
 
+  <!-- COVER 語音導覽播放器 -->
+        <div class="voice-guide-bar" data-audio-zh="audio/cover-zh.wav" data-audio-en="audio/cover-en.wav">
+          <div class="vg-info">
+            <span class="vg-tag">CONCIERGE AUDIO BRIEFING · 禮賓語音導覽</span>
+            <span class="vg-title" data-title-zh="封面導覽｜歡迎登上花蓮・山海之宴" data-title-en="Cover Briefing | Welcome to Feast of Mountains & Sea">封面導覽｜歡迎登上花蓮・山海之宴</span>
+          </div>
+          <div class="vg-controls">
+            <button type="button" class="vg-btn-play">▶ 播放導覽</button>
+            <span class="vg-time">00:00 / 00:00</span>
+            <button type="button" class="vg-btn-speed" data-speed="1">1x</button>
+          </div>
+        </div>
+
   <!-- 隱藏檔案上傳器（供簡報者一鍵更換照片或影片） -->
   <input type="file" id="hidden-media-input" accept="image/*,video/*" style="display:none" onchange="handleMediaUpload(event)" />
 
@@ -95,7 +108,7 @@
       </div>
     </section>
 
-    <!-- ==================== PAGE 1：航程規格、花蓮港三大優勢與小團比較 ==================== -->
+   <!-- ==================== PAGE 1：航程規格、花蓮港三大優勢與小團比較 ==================== -->
     <section class="mag-page" id="page-1">
       <div class="spread-header">
         <div class="issue-num serif">01</div>
@@ -105,6 +118,75 @@
         </div>
       </div>
 
+      <!-- PAGE 01 語音導覽播放器 -->
+      <div class="voice-guide-bar" data-audio-zh="audio/page1-zh.wav" data-audio-en="audio/page1-en.wav">
+        <div class="vg-info">
+          <span class="vg-tag">ISSUE 01 AUDIO GUIDE · 第一頁語音導覽</span>
+          <span class="vg-title" data-title-zh="航程與風土｜31天大航線第14天遇見花蓮" data-title-en="Issue 01 | Day 14 Hualien & Coastal Allure">航程與風土｜31天大航線第14天遇見花蓮</span>
+        </div>
+        <div class="vg-controls">
+          <button type="button" class="vg-btn-play">▶ 播放導覽</button>
+          <span class="vg-time">00:00 / 00:00</span>
+          <button type="button" class="vg-btn-speed" data-speed="1">1x</button>
+        </div>
+      </div>
+
+    <!-- 1. 31 天跨國大航線總覽（已支援中英雙語切換） -->
+      <div class="salon-box" style="margin-bottom: 2.2rem;">
+        <div class="salon-header">
+          <div>
+            <span class="micro-label mono" style="color: var(--bronze);">31-DAY GRAND ASIA VOYAGE · 2027/11/20 – 12/20</span>
+            <h3 data-i18n="voy_title">璽寶安可號 31 天跨國航程全覽：從東京到新加坡，第 14 天遇見花蓮</h3>
+          </div>
+          <span class="mono" style="font-size: 0.78rem; color: var(--navy); font-weight: 700;">TOKYO ➔ SINGAPORE · 9 DESTINATIONS</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1.2rem;" data-i18n="voy_desc">
+          本航次自日本東京啟航，一路南下串聯東北亞繁華都會與東南亞熱帶海灣。在連續造訪大阪、釜山、首爾、上海等世界級大都會後，<strong>第 14 天（2027/12/03）靠泊花蓮港</strong>，成為整趟長航程中最適合放慢步調、走入太平洋山海與原住民部落生活的靜謐轉折。
+        </p>
+
+        <div class="grid-3" style="gap: 1.2rem;">
+          <div style="border: 1px solid var(--line); background: var(--paper); padding: 1rem;">
+            <span class="micro-label mono" style="color: var(--bronze);" data-i18n="voy_leg1_h">DAYS 01 – 12 · 東北亞都會巡禮</span>
+            <ul style="list-style: none; font-size: 0.84rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li data-i18n="voy_d1"><strong>Day 01 (11/20)</strong> 東京 Tokyo（19:00 啟航）</li>
+              <li data-i18n="voy_d3"><strong>Day 03 (11/22)</strong> 大阪 Osaka（07:00–21:00）</li>
+              <li data-i18n="voy_d4"><strong>Day 04 (11/23)</strong> 關門海峽巡航 Kanmon Straits</li>
+              <li data-i18n="voy_d5"><strong>Day 05 (11/24)</strong> 釜山 Busan（08:00–18:00）</li>
+              <li data-i18n="voy_d7"><strong>Day 07–08 (11/26–27)</strong> 仁川 / 首爾過夜（離港 16:00）</li>
+              <li data-i18n="voy_d10"><strong>Day 10–11 (11/29–30)</strong> 上海寶山過夜（離港 17:00）</li>
+            </ul>
+          </div>
+
+          <div style="border: 2px solid var(--bronze); background: var(--paper); padding: 1rem;">
+            <span class="micro-label mono" style="color: var(--bronze); font-weight: 700;" data-i18n="voy_leg2_h">DAYS 13 – 17 · 黑潮海島與台灣雙港</span>
+            <ul style="list-style: none; font-size: 0.84rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li data-i18n="voy_d13"><strong>Day 13 (12/02)</strong> 宮古島 Miyakojima（07:00–16:00）</li>
+              <li style="background: var(--navy); color: var(--paper); padding: 0.35rem 0.6rem; margin: 0.3rem 0;" data-i18n="voy_d14">
+                <strong>★ Day 14 (12/03) 花蓮 Hualien（08:00–18:00）</strong><br>
+                <span style="font-size: 0.78rem; color: #E5C697;">本特刊專屬：山海之宴 7.5 小時私人沙龍</span>
+              </li>
+              <li data-i18n="voy_d15"><strong>Day 15 (12/04)</strong> 基隆 / 台北 Keelung</li>
+              <li data-i18n="voy_d17"><strong>Day 17 (12/06)</strong> 香港 Hong Kong（07:00–21:00）</li>
+            </ul>
+          </div>
+
+          <div style="border: 1px solid var(--line); background: var(--paper); padding: 1rem;">
+            <span class="micro-label mono" style="color: var(--bronze);" data-i18n="voy_leg3_h">DAYS 19 – 31 · 中南半島至獅城</span>
+            <ul style="list-style: none; font-size: 0.84rem; margin-top: 0.5rem; line-height: 1.8;">
+              <li data-i18n="voy_d19"><strong>Day 19 (12/08)</strong> 下龍灣 Halong Bay（08:00–21:00）</li>
+              <li data-i18n="voy_d21"><strong>Day 21 (12/10)</strong> 峴港 / 會安 Da Nang（08:00–18:00）</li>
+              <li data-i18n="voy_d23"><strong>Day 23–24 (12/12–13)</strong> 胡志明市過夜（離港 16:00）</li>
+              <li data-i18n="voy_d26"><strong>Day 26 (12/15)</strong> 西哈努克城 Sihanoukville</li>
+              <li data-i18n="voy_d27"><strong>Day 27–28 (12/16–17)</strong> 泰國庫庫島 ➔ 林查班（曼谷）</li>
+              <li data-i18n="voy_d31"><strong>Day 31 (12/20)</strong> 新加坡 Singapore（07:00 抵達）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+   
+      <!-- 2. 為什麼選擇花蓮港 -->
       <h3 style="font-size: 1.35rem; color: var(--navy); margin-bottom: 1rem;" data-i18n="p1_why_title">為什麼選擇花蓮港｜三大不可取代的風土魅力</h3>
       <div class="grid-3" style="margin-bottom: 2.2rem;">
         <div class="editorial-block">
@@ -124,6 +206,7 @@
         </div>
       </div>
 
+      <!-- 3. 小團比較 -->
       <div class="salon-box">
         <div class="salon-header">
           <div>
@@ -147,6 +230,7 @@
         </table>
       </div>
 
+      <!-- 4. KPI 數據條 -->
       <div class="kpi-strip">
         <div class="kpi-box">
           <div class="micro-label mono" data-i18n="p1_k1_l">靠泊日期</div>
@@ -165,6 +249,7 @@
         </div>
       </div>
 
+      <!-- 5. 船籍與車輛規格表 -->
       <table class="mag-table">
         <tbody>
           <tr><th style="width: 24%;" data-i18n="p1_t1_h">郵輪名稱 / 船公司</th><td data-i18n="p1_t1_d"><strong>璽寶安可號 Seabourn Encore</strong> 六星級超奢華郵輪</td></tr>
@@ -232,19 +317,34 @@
         </div>
 
         <div class="grid-2" style="border-top: 1px solid var(--line); padding-top: 1.4rem;">
+          <!-- 左欄：阿美族文化館圖片 -->
           <div class="media-slot" style="height: 235px;" id="slot-s2">
             <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-s2')">＋ 上傳阿美族文化館照片</button>
             <img class="cinematic-motion" src="images/amis.png" onerror="this.src='https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80'" alt="吉安鄉阿美族文化館">
             <video autoplay muted loop playsinline></video>
           </div>
+
+          <!-- 右欄：文字介紹 ＋ 阿美族歌謠聲景播放器（包在同一個右欄裡） -->
           <div>
             <span class="micro-label mono">STOP 02 · 10:45</span>
             <h4 style="font-size: 1.25rem; margin: 0.2rem 0 0.6rem 0;" data-i18n="s2_t">2. 吉安鄉阿美族文化館｜走進阿美族文化</h4>
             <p style="font-size: 0.92rem;" data-i18n="s2_bg"><strong>文化背景：</strong>文化館位於娜荳蘭部落傳統領域，過去是部落舉辦豐年祭、成年禮及聚會的重要場所。館舍以傳統聚會所為設計概念，呈現阿美族的文化特色與歷史記憶。</p>
             <p style="font-size: 0.92rem; margin-top: 0.5rem;" data-i18n="s2_hl"><strong>停留亮點：</strong>認識阿美族歷史、傳統生活與文化故事 ／ 欣賞傳統工藝、歷史照片及文化展示 ／ 透過在地導覽，深入了解部落文化。</p>
+
+            <!-- 花蓮阿美族歌謠聲景播放器 -->
+            <div class="voice-guide-bar" data-audio-zh="audio/amis-song.wav" data-audio-en="audio/amis-song.wav" style="margin-top: 0.85rem; margin-bottom: 0;">
+              <div class="vg-info">
+                <span class="vg-tag">PANGCAH AMBIENT CHANT · 花蓮阿美族傳統歌謠</span>
+                <span class="vg-title" data-title-zh="在地聲景｜聆聽花蓮阿美族迎賓古調吟唱" data-title-en="Local Soundscape | Traditional Amis Welcoming Chant">在地聲景｜聆聽花蓮阿美族迎賓古調吟唱</span>
+              </div>
+              <div class="vg-controls">
+                <button type="button" class="vg-btn-play">▶ 聆聽歌謠</button>
+                <span class="vg-time">00:00 / 00:00</span>
+                <button type="button" class="vg-btn-speed" data-speed="1">1x</button>
+              </div>
+            </div>
           </div>
         </div>
-
         <div class="grid-2" style="border-top: 1px solid var(--line); padding-top: 1.4rem;">
           <div class="media-slot" style="height: 235px;" id="slot-s3">
             <button class="upload-overlay-btn" onclick="triggerMediaUpload('slot-s3')">＋ 上傳部落私廚料理照片</button>
@@ -513,6 +613,19 @@
             <div id="booking-confirm-banner" style="display: none; margin-top: 0.9rem; padding: 0.95rem 1rem; background: var(--navy); color: var(--paper); border-left: 4px solid var(--bronze); font-size: 0.86rem; line-height: 1.65;">
             </div>
 
+            <!-- PAGE 04 尾聲結語語音播放器 -->
+      <div class="voice-guide-bar" data-audio-zh="audio/outro-zh.wav" data-audio-en="audio/outro-en.wav">
+        <div class="vg-info">
+          <span class="vg-tag">EPILOGUE AUDIO · 特刊尾聲致謝</span>
+          <span class="vg-title" data-title-zh="禮賓結語｜期待於花蓮港東碼頭與您相見" data-title-en="Closing Note | Awaiting You at Hualien East Pier">禮賓結語｜期待於花蓮港東碼頭與您相見</span>
+        </div>
+        <div class="vg-controls">
+          <button type="button" class="vg-btn-play">▶ 播放結語</button>
+          <span class="vg-time">00:00 / 00:00</span>
+          <button type="button" class="vg-btn-speed" data-speed="1">1x</button>
+        </div>
+      </div>
+      
             <div style="margin-top: 1rem; padding: 0.9rem 1rem; border: 1px solid var(--line); background: var(--paper); font-size: 0.83rem; line-height: 1.65;">
               <div class="mono" style="color: var(--bronze); font-weight: 700; margin-bottom: 0.25rem;" data-i18n="concierge_h">NEED ASSISTANCE? · 有任何問題隨時聯絡我們</div>
               <p style="margin-bottom: 0.35rem;" data-i18n="concierge_p">若您對行程節奏、食物過敏原、無障礙接駁或禮賓代購有任何疑問，歡迎隨時與我們的隨團禮賓團隊聯繫，我們將為您一對一安排：</p>
